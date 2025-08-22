@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Restaurant Menu Management</title>
+<link rel="stylesheet" href="activity.css">
+</head>
+<body>
+
+<h2>Restaurant Menu Management</h2>
+
+<form id="menuForm">
+  <input type="hidden" id="editIndex">
+  <label>Item Name:</label><br>
+  <input type="text" id="itemName" required><br>
+
+  <label>Description:</label><br>
+  <input type="text" id="itemDesc"><br>
+
+  <label>Category:</label><br>
+  <input type="text" id="itemCategory"><br>
+
+  <label>Price:</label><br>
+  <input type="number" id="itemPrice" step="0.01" required><br>
+
+  <label>Availability:</label><br>
+  <select id="itemAvailability">
+    <option value="Available">Available</option>
+    <option value="Unavailable">Unavailable</option>
+  </select><br>
+
+  <button type="submit">Save Item</button>
+</form>
+
+<h3>Menu Items</h3>
+<table id="menuTable">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+      <th>Category</th>
+      <th>Price</th>
+      <th>Availability</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+<script src="activity.js"></script>
+</body>
+</html>

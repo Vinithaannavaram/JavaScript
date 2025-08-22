@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fetch API Example</title>
+  <style>
+    table {
+      border-collapse: collapse;
+      width: 80%;
+      margin: 20px auto;
+    }
+    th, td {
+      border: 1px solid #333;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background-color: #f4f4f4;
+    }
+  </style>
+</head>
+<body>
+  <h2 style="text-align:center;">Employee Data (Fetch API Example)</h2>
+  <table id="employeeTable">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Employee Name</th>
+        <th>Salary</th>
+        <th>Age</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    // Fetch data from the API
+    fetch("https://dummy.restapiexample.com/api/v1/employees")
+      .then(response => {
+        if (!response.ok) {
+          throw new Error("Network response was not ok " + response.status);
+        }
+        return response.json();
+      })
+      .then(data => {
+        const tableBody = document.querySelector("#employeeTable tbody");
+        tableBody.innerHTML = ""; // Clear before inserting new rows
+
+        // API data is inside "data" property
+        data.data.forEach(emp => {
+          const row = `
+            <tr>
+              <td>${emp.id}</td>
+              <td>${emp.employee_name}</td>
+              <td>${emp.employee_salary}</td>
+              <td>${emp.employee_age}</td>
+            </tr>
+          `;
+          tableBody.innerHTML += row;
+        });
+      })
+      .catch(error => {
+        console.error("Fetch error:", error);
+      });
+  </script>
+</body>
+</html>

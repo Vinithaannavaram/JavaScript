@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Random User Fetch Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background-color: #4CAF50;
+      color: white;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    .user-card {
+      margin-top: 20px;
+      display: inline-block;
+      border: 1px solid #ccc;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    img {
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Random User Generator</h2>
+  <button id="fetchUserBtn">Get Random User</button>
+
+  <div id="userInfo"></div>
+
+  <script>
+    document.getElementById("fetchUserBtn").addEventListener("click", () => {
+      fetch("https://randomuser.me/api/")
+        .then(response => {
+          if (!response.ok) {
+            throw new Error("Network response was not ok " + response.status);
+          }
+          return response.json();
+        })
+        .then(data => {
+          const user = data.results[0];
+          const fullName = `${user.name.title} ${user.name.first} ${user.name.last}`;
+          const email = user.email;
+          const picture = user.picture.large;
+
+          document.getElementById("userInfo").innerHTML = `
+            <div class="user-card">
+              <img src="${picture}" alt="Profile Picture"><br><br>
+              <strong>Name:</strong> ${fullName} <br>
+              <strong>Email:</strong> ${email}
+            </div>
+          `;
+        })
+        .catch(error => {
+          document.getElementById("userInfo").innerHTML = `<p style="color:red;">Error: ${error.message}</p>`;
+          console.error("Fetch error:", error);
+        });
+    });
+  </script>
+
+</body>
+</html>
